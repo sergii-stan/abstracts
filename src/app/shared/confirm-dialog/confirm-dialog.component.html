@@ -1,0 +1,11 @@
+@if (state(); as s) {
+  <div class="backdrop" (click)="cancel()" role="presentation">
+    <div class="panel" (click)="$event.stopPropagation()" role="dialog">
+      <p class="message">{{ s.message }}</p>
+      <div class="actions">
+        <app-button variant="secondary" (clicked)="cancel()">Отмена</app-button>
+        <app-button variant="primary" (clicked)="confirm()">Удалить</app-button>
+      </div>
+    </div>
+  </div>
+}

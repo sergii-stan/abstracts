@@ -1,0 +1,40 @@
+/* Global design tokens (loaded from styles.css) */
+:root {
+  /* Surfaces */
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+
+  /* Text */
+  --text: #0f172a;
+  --muted-text: #64748b;
+  --text-secondary: #334155;
+
+  /* Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Accent */
+  --accent: #2563eb;
+  --on-accent: #ffffff;
+
+  /* Neutral fills (secondary buttons, inputs) */
+  --muted: #e2e8f0;
+
+  /* Semantic */
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+
+  /* Tooltip (floating overlay) */
+  --tooltip-bg: #0f172a;
+  --tooltip-fg: #f8fafc;
+
+  /* Overlays & elevation */
+  --backdrop-scrim: rgba(15, 23, 42, 0.45);
+  --shadow-tooltip: 0 10px 25px rgba(0, 0, 0, 0.2);
+  --shadow-toolbar: 0 10px 40px rgba(0, 0, 0, 0.18);
+  --shadow-dialog: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Focus / selection ring */
+  --ring: #0f172a;
+}

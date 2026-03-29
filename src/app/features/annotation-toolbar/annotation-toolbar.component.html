@@ -1,0 +1,32 @@
+@if (visible()) {
+  <div
+    class="toolbar"
+    [style.top.px]="position().top"
+    [style.left.px]="position().left"
+    role="dialog"
+  >
+    <div class="palette">
+      @for (c of colors.primal; track c) {
+        <app-button
+          variant="swatch"
+          [swatchColor]="c"
+          [active]="c === selectedColor"
+          (clicked)="pick(c)"
+        ></app-button>
+      }
+    </div>
+    <label class="note-label">
+      Новая заметка
+      <textarea
+        rows="2"
+        class="note-input"
+        placeholder="Текст заметки..."
+        [(ngModel)]="note"
+      ></textarea>
+    </label>
+    <div class="toolbar-actions">
+      <app-button variant="toolbar-ghost" [compact]="true" (clicked)="dismiss()">Отмена</app-button>
+      <app-button variant="primary" [compact]="true" (clicked)="submit()">Принять</app-button>
+    </div>
+  </div>
+}

@@ -1,0 +1,43 @@
+<div class="page">
+  <header class="header">
+    <h1 class="brand">Статьи и заметки</h1>
+    <p class="tagline">Тестовое задание для компании UNADESK</p>
+  </header>
+
+  <section class="list-section">
+    <h2 id="list-heading" class="section-title">Статьи</h2>
+    @if (sortedArticles().length === 0) {
+      <p class="empty">Пока нет ни одной статьи</p>
+    } @else {
+      <ul class="article-list">
+        @for (a of sortedArticles(); track a.id) {
+          <li class="article-item">
+            <app-button
+              variant="article-link"
+              (clicked)="openArticle(a.id)"
+            >
+              <span class="article-title">{{ a.title }}</span>
+              <span class="article-meta">
+                Обновлено {{ a.updatedAt | date: 'medium' }}
+              </span>
+            </app-button>
+            <div class="row-actions">
+              <app-button
+                variant="danger"
+                size="small"
+                (clicked)="deleteArticle(a.id, a.title)"
+              >
+                Удалить
+              </app-button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+  <div class="btn-wrapp">
+    <app-button variant="primary" (clicked)="createArticle()">
+      Добавить
+    </app-button>
+  </div>
+</div>

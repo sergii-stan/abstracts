@@ -1,0 +1,42 @@
+.toolbar {
+  position: fixed;
+  z-index: 15000;
+  min-width: 260px;
+  max-width: min(360px, 100vw - 32px);
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-toolbar);
+  border: 1px solid var(--border);
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.note-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.note-input {
+  font: inherit;
+  min-height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+}
+
+.toolbar-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}

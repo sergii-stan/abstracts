@@ -1,0 +1,74 @@
+@if (article(); as art) {
+  <div class="viewer">
+    <header class="header">
+      <app-button variant="link" (clicked)="goBack()">← Статьи</app-button>
+      <input class="h1-input" type="text" [(ngModel)]="art.title"> 
+    </header>
+
+    <div class="layout">
+      <div class="main-column">
+        <p class="hint">Можно выделить текст и добавить аннотацию</p>
+        <div
+          #contentHost
+          class="article-body"
+          (click)="isActive = !isActive"
+          [class.cursor]="isActive"
+          (mouseup)="onMouseUp()"
+        >
+          @for (seg of segments(); track $index) {
+            @if (seg.annotation) {
+              <span
+                class="hl"
+                [style.border-bottom-color]="seg.annotation.color"
+                [appTooltip]="seg.annotation.comment"
+              >{{ seg.text }}</span>
+            } @else {
+              <span>{{ seg.text }}</span>
+            }
+          }
+        </div>
+        <input
+          #bodyInput
+          type="text"
+          class="hidden-input"
+          [(ngModel)]="articleForm.body"
+          (ngModelChange)="onBodyChange()">
+      </div>
+
+      <aside class="sidebar">
+        <h2 class="sidebar-title">Заметки</h2>
+        @if (annotations().length === 0) {
+          <p class="empty">Здесь ничего нет</p>
+        }
+        @for (a of annotations(); track a.id) {
+          <div class="ann-card">
+            <span
+              class="ann-quote"
+              [style.border-bottom-color]="a.color"
+            >{{ a.selectedText }}</span>
+            <p class="ann-note">{{ a.comment || '(пусто)' }}</p>
+            <app-button
+              variant="danger"
+              size="small"
+              (clicked)="removeAnnotation(a.id)"
+            >
+              Удалить
+            </app-button>
+          </div>
+        }
+      </aside>
+    </div>
+
+    <app-annotation-toolbar
+      [visible]="toolbarVisible"
+      [position]="toolbarPosition"
+      (apply)="onApplyAnnotation($event)"
+      (cancel)="onToolbarCancel()"
+    />
+  </div>
+} @else {
+  <div class="not-found">
+    <p>Статья не найдена</p>
+    <app-button variant="primary" (clicked)="goBack()">Обратно</app-button>
+  </div>
+}

@@ -1,0 +1,85 @@
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn.secondary {
+  background: var(--muted);
+  color: var(--text);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn.ghost-toolbar {
+  background: transparent;
+  color: var(--muted-text);
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.btn.danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.btn.compact {
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+.linkish {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.article-link {
+  flex: 1 1 200px;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.switcher {
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+}
+
+.switcher.active {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px var(--surface) inset;
+}
